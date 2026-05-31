@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F5EFE0;
+  --color-espresso: #2C1A0E;
+  --color-caramel: #C47D3E;
+  --color-latte: #8B6343;
+  --color-smoke: #F0EAE0;
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-cursive: "Dancing Script", cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-cream);
+  color: var(--color-espresso);
+}
+
+/* Custom grain texture overlay effect */
+.bg-grain {
+  position: relative;
+}
+.bg-grain::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.04;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Steam Animation */
+@keyframes steam-rise {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-25px) scaleX(1.1) skewX(-5deg);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(-60px) scaleX(1.3) skewX(10deg);
+    opacity: 0;
+  }
+}
+
+.animate-steam-1 {
+  animation: steam-rise 5s ease-in-out infinite;
+}
+
+.animate-steam-2 {
+  animation: steam-rise 6s ease-in-out infinite 1.5s;
+}
+
+.animate-steam-3 {
+  animation: steam-rise 4.5s ease-in-out infinite 3s;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-espresso);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-caramel);
+}

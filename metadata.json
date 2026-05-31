@@ -1,0 +1,6 @@
+{
+  "name": "Bohnea Café & Rösterei",
+  "description": "Handcrafted Specialty Coffee — Roasted with Passion at Erfurt Altstadt",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
